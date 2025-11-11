@@ -1,0 +1,116 @@
+// Prisma schema for Daily Strategic Pulse
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Market data snapshots
+model MarketSnapshot {
+  id        String   @id @default(cuid())
+  timestamp DateTime @default(now())
+  symbol    String   // e.g., "SPX", "NASDAQ", "GOLD"
+  name      String
+  price     Float
+  change    Float    // Percentage change
+  volume    BigInt?
+  category  String   // "index", "commodity", "forex", "crypto"
+  metadata  Json?    // Additional data like high, low, etc.
+
+  @@index([symbol, timestamp])
+  @@index([category, timestamp])
+}
+
+// News articles and headlines
+model NewsArticle {
+  id          String   @id @default(cuid())
+  timestamp   DateTime @default(now())
+  title       String
+  description String?  @db.Text
+  url         String?
+  source      String
+  category    String   // "economic", "political", "technology", "environmental"
+  country     String?
+  relevance   String?  // "high", "medium", "low" - AI determined
+  sentiment   String?  // "positive", "neutral", "negative"
+  aiTags      String[] // AI-generated tags
+  metadata    Json?
+
+  @@index([timestamp, relevance])
+  @@index([category])
+}
+
+// AI-generated strategic briefings
+model StrategyBriefing {
+  id                String   @id @default(cuid())
+  date              DateTime @default(now()) @db.Date
+  briefingText      String   @db.Text
+  riskLevel         String   // "low", "medium", "high"
+  opportunities     String[] // Key opportunities
+  alerts            String[] // Key alerts
+  volatilityLevel   String   // "stable", "moderate", "high"
+  aiProvider        String   // "openai", "anthropic", "ollama"
+  aiModel           String
+  generatedAt       DateTime @default(now())
+  metadata          Json?
+
+  @@index([date])
+  @@unique([date])
+}
+
+// System configuration for AI providers
+model AiConfiguration {
+  id        String   @id @default(cuid())
+  provider  String   @unique // "openai", "anthropic", "ollama"
+  enabled   Boolean  @default(false)
+  apiKey    String?  @db.Text
+  model     String?
+  endpoint  String?
+  priority  Int      @default(0) // Higher priority = preferred
+  config    Json?    // Additional config options
+  updatedAt DateTime @updatedAt
+
+  @@index([enabled, priority])
+}
+
+// PDF report generation log
+model ReportGeneration {
+  id           String   @id @default(cuid())
+  date         DateTime @db.Date
+  fileUrl      String
+  generatedAt  DateTime @default(now())
+  status       String   // "success", "failed"
+  errorMessage String?  @db.Text
+  metadata     Json?
+
+  @@index([date])
+}
+
+// User settings and preferences (for future multi-user support)
+model UserSettings {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  preferredMarkets   String[] // Preferred market symbols to highlight
+  preferredCategories String[] // Preferred news categories
+  timezone           String   @default("America/Mexico_City")
+  emailEnabled       Boolean  @default(false)
+  emailAddress       String?
+  emailTime          String?  // Time to send daily email (HH:MM format)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+// Cache for API responses (alternative to Redis for simple caching)
+model ApiCache {
+  id         String   @id @default(cuid())
+  key        String   @unique
+  value      Json
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+
+  @@index([expiresAt])
+}
