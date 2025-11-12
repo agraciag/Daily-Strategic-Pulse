@@ -138,7 +138,7 @@ docker-compose up -d
 ```
 
 Esto iniciará todos los servicios:
-- ✅ Next.js App: http://localhost:3000
+- ✅ Next.js App: http://localhost:3005
 - ✅ n8n: http://localhost:5678 (admin/admin123)
 - ✅ PostgreSQL: localhost:5432
 - ✅ Redis: localhost:6379
@@ -159,7 +159,7 @@ ollama pull codellama
 ```
 
 ### 5. Acceder a la aplicación
-Abre tu navegador en: **http://localhost:3000**
+Abre tu navegador en: **http://localhost:3005**
 
 ## 🔧 Desarrollo Local
 

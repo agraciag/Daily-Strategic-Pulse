@@ -6,7 +6,7 @@ services:
       dockerfile: Dockerfile
     container_name: strategic-pulse-app
     ports:
-      - "3000:3000"
+      - "3005:3000"
     environment:
       - NODE_ENV=production
       - DATABASE_URL=postgresql://pulse_user:pulse_pass@postgres:5432/strategic_pulse

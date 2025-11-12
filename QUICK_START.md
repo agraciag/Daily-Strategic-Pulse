@@ -16,7 +16,7 @@ docker compose up -d
 docker compose ps
 
 # 5. Abrir en navegador
-# http://localhost:3000
+# http://localhost:3005
 ```
 
 ## ✅ Debe mostrar:

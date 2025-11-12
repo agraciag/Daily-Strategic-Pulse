@@ -31,7 +31,7 @@ docker compose down
 curl http://localhost:11434/api/tags
 
 # Probar API
-curl -X POST http://localhost:3000/api/briefing/generate
+curl -X POST http://localhost:3005/api/briefing/generate
 ```
 
 ---
@@ -90,7 +90,7 @@ OLLAMA_MODEL=llama3.2       # o mistral, codellama
 
 | Servicio | Puerto | Estado | Comando Verificar |
 |----------|--------|--------|-------------------|
-| App | 3000 | ⚠️ Verificar | `curl http://localhost:3000` |
+| App | 3005 | ⚠️ Verificar | `curl http://localhost:3005` |
 | PostgreSQL | 5432 | ✅ Running | `docker compose ps postgres` |
 | Redis | 6379 | ✅ Running | `docker compose ps redis` |
 | n8n | 5678 | ⚠️ Verificar | `curl http://localhost:5678` |
@@ -102,7 +102,7 @@ OLLAMA_MODEL=llama3.2       # o mistral, codellama
 
 ### Crítico (para funcionar)
 - [ ] Verificar que app container esté UP
-- [ ] Confirmar acceso a http://localhost:3000
+- [ ] Confirmar acceso a http://localhost:3005
 - [ ] Probar generación de briefing con IA
 
 ### Importante (features core)
@@ -146,7 +146,7 @@ OLLAMA_MODEL=llama3.2       # o mistral, codellama
 
 ## 📞 Links Útiles
 
-- **Dashboard:** http://localhost:3000
+- **Dashboard:** http://localhost:3005
 - **n8n:** http://localhost:5678 (admin/admin123)
 - **Repo:** https://github.com/agraciag/Daily-Strategic-Pulse
 - **Docs completos:** `/SESSION_20251112_0937.md`

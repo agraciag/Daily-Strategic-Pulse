@@ -115,7 +115,7 @@ docker exec -it strategic-pulse-ollama ollama pull mistral
 ```
 
 #### Paso 6: Verificar instalación
-Abre tu navegador en: http://localhost:3000
+Abre tu navegador en: http://localhost:3005
 
 ## Configuración de n8n
 
@@ -199,7 +199,7 @@ docker-compose logs -f app
 ### 3. Probar endpoints
 ```bash
 # Generar briefing de prueba
-curl -X POST http://localhost:3000/api/briefing/generate
+curl -X POST http://localhost:3005/api/briefing/generate
 ```
 
 ### 4. Verificar Ollama (si aplica)
@@ -216,11 +216,11 @@ docker exec -it strategic-pulse-ollama ollama run llama3.2 "Hola, ¿cómo estás
 ### Error: Puerto ya en uso
 ```bash
 # Encontrar qué proceso usa el puerto
-sudo lsof -i :3000
+sudo lsof -i :3005
 
 # Cambiar puerto en docker-compose.yml
 ports:
-  - "3001:3000"  # Cambiar 3000 por 3001
+  - "3006:3000"  # Cambiar 3005 por 3006 si es necesario
 ```
 
 ### Error: Ollama no descarga modelos
@@ -298,4 +298,4 @@ Si encuentras problemas:
 
 ---
 
-¿Todo listo? ¡Abre http://localhost:3000 y comienza a usar Daily Strategic Pulse! 🚀
+¿Todo listo? ¡Abre http://localhost:3005 y comienza a usar Daily Strategic Pulse! 🚀
