@@ -24,7 +24,19 @@ He estado desarrollando **Daily Strategic Pulse**, un dashboard de inteligencia 
 
 Por favor ayúdame a:
 
-1. **Verificar y arrancar los servicios Docker:**
+1. **⚠️ URGENTE - Cambiar puertos que están en uso:**
+   - **Frontend:** Cambiar de puerto 3000 a **3005**
+   - Verificar otros puertos en conflicto y actualizar:
+     - PostgreSQL (actualmente 5432)
+     - Redis (actualmente 6379)
+     - n8n (actualmente 5678)
+   - Archivos a modificar:
+     - `docker-compose.yml`
+     - `.env.example` y `.env`
+     - `package.json` si especifica el puerto
+     - Documentación (README, INSTALL.md)
+
+2. **Verificar y arrancar los servicios Docker:**
    ```bash
    cd /mnt/d/dev_projects/Daily-Strategic-Pulse
    git pull origin claude/strategic-pulse-dashboard-011CV2TZ39phokR6fmAFzQdX
@@ -33,16 +45,16 @@ Por favor ayúdame a:
    docker compose ps
    ```
 
-2. **Confirmar que la app esté accesible en http://localhost:3000**
+3. **Confirmar que la app esté accesible en http://localhost:3005**
 
-3. **Verificar logs si hay errores:**
+4. **Verificar logs si hay errores:**
    ```bash
    docker compose logs -f app
    ```
 
-4. **Probar la generación de briefing con IA:**
+5. **Probar la generación de briefing con IA:**
    ```bash
-   curl -X POST http://localhost:3000/api/briefing/generate
+   curl -X POST http://localhost:3005/api/briefing/generate
    ```
 
 ---
@@ -54,7 +66,7 @@ Por favor ayúdame a:
 **Branch:** `claude/strategic-pulse-dashboard-011CV2TZ39phokR6fmAFzQdX`
 
 **Servicios esperados:**
-- strategic-pulse-app (puerto 3000) - Dashboard
+- strategic-pulse-app (puerto 3005) - Dashboard ⚠️ CAMBIADO de 3000
 - strategic-pulse-db (puerto 5432) - PostgreSQL
 - strategic-pulse-redis (puerto 6379) - Redis
 - strategic-pulse-n8n (puerto 5678) - Automation
@@ -108,6 +120,7 @@ Una vez confirmado que todo funciona:
 
 ## ⚠️ Issues Conocidos
 
+- **Puertos en conflicto:** El puerto 3000 está ocupado. Necesitamos usar 3005 para el frontend
 - **Git working directory:** Si ves error de directorio, usar: `cd /mnt/d/dev_projects/Daily-Strategic-Pulse`
 - **Ollama connection:** Verificar que Ollama esté corriendo: `curl http://localhost:11434/api/tags`
 
