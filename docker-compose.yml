@@ -12,11 +12,11 @@ services:
       - DATABASE_URL=postgresql://pulse_user:pulse_pass@postgres:5432/strategic_pulse
       - REDIS_URL=redis://redis:6379
       - N8N_URL=http://n8n:5678
-      - OLLAMA_URL=http://ollama:11434
+      # Use host.docker.internal to access Ollama running on host machine
+      - OLLAMA_URL=http://host.docker.internal:11434
     depends_on:
       - postgres
       - redis
-      - ollama
     volumes:
       - ./app:/app
       - /app/node_modules
@@ -24,6 +24,8 @@ services:
     networks:
       - pulse-network
     restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   # PostgreSQL Database
   postgres:
@@ -89,26 +91,27 @@ services:
     depends_on:
       - postgres
 
-  # Ollama (Local LLM)
-  ollama:
-    image: ollama/ollama:latest
-    container_name: strategic-pulse-ollama
-    ports:
-      - "11434:11434"
-    volumes:
-      - ollama-data:/root/.ollama
-    networks:
-      - pulse-network
-    restart: unless-stopped
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-    environment:
-      - OLLAMA_HOST=0.0.0.0
+  # Ollama (Local LLM) - DISABLED: Using host machine's Ollama
+  # Uncomment if you don't have Ollama installed locally
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: strategic-pulse-ollama
+  #   ports:
+  #     - "11435:11434"  # Changed to avoid conflict with host Ollama
+  #   volumes:
+  #     - ollama-data:/root/.ollama
+  #   networks:
+  #     - pulse-network
+  #   restart: unless-stopped
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: all
+  #             capabilities: [gpu]
+  #   environment:
+  #     - OLLAMA_HOST=0.0.0.0
 
 volumes:
   postgres-data:
