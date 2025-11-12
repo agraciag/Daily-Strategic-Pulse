@@ -7,7 +7,7 @@
 cd /mnt/d/dev_projects/Daily-Strategic-Pulse
 
 # 2. Actualizar código (tiene los últimos fixes)
-git pull origin claude/strategic-pulse-dashboard-011CV2TZ39phokR6fmAFzQdX
+git pull origin claude/strategic-pulse-dashboard-011CV4G1YMq4f4qj7AvDim89
 
 # 3. Iniciar todos los servicios
 docker compose up -d

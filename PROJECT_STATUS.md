@@ -1,7 +1,7 @@
 # 🔍 Estado del Proyecto - Quick Reference
 
 **Última actualización:** 2025-11-12 09:37
-**Branch activo:** `claude/strategic-pulse-dashboard-011CV2TZ39phokR6fmAFzQdX`
+**Branch activo:** `claude/strategic-pulse-dashboard-011CV4G1YMq4f4qj7AvDim89`
 **Estado:** ✅ Core completo, pendiente verificación de deployment
 
 ---
@@ -13,7 +13,7 @@
 cd /mnt/d/dev_projects/Daily-Strategic-Pulse
 
 # Actualizar código
-git pull origin claude/strategic-pulse-dashboard-011CV2TZ39phokR6fmAFzQdX
+git pull origin claude/strategic-pulse-dashboard-011CV4G1YMq4f4qj7AvDim89
 
 # Iniciar servicios
 docker compose up -d

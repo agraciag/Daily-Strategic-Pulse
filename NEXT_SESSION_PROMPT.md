@@ -1,7 +1,7 @@
 # 🚀 PROMPT PARA PRÓXIMA SESIÓN
 
 **Fecha sesión anterior:** 2025-11-12 09:37
-**Branch:** `claude/strategic-pulse-dashboard-011CV2TZ39phokR6fmAFzQdX`
+**Branch:** `claude/strategic-pulse-dashboard-011CV4G1YMq4f4qj7AvDim89`
 
 ---
 
@@ -39,7 +39,7 @@ Por favor ayúdame a:
 2. **Verificar y arrancar los servicios Docker:**
    ```bash
    cd /mnt/d/dev_projects/Daily-Strategic-Pulse
-   git pull origin claude/strategic-pulse-dashboard-011CV2TZ39phokR6fmAFzQdX
+   git pull origin claude/strategic-pulse-dashboard-011CV4G1YMq4f4qj7AvDim89
    docker compose down
    docker compose up -d
    docker compose ps
@@ -63,7 +63,7 @@ Por favor ayúdame a:
 
 **Ubicación:** `/mnt/d/dev_projects/Daily-Strategic-Pulse`
 **Repositorio:** https://github.com/agraciag/Daily-Strategic-Pulse
-**Branch:** `claude/strategic-pulse-dashboard-011CV2TZ39phokR6fmAFzQdX`
+**Branch:** `claude/strategic-pulse-dashboard-011CV4G1YMq4f4qj7AvDim89`
 
 **Servicios esperados:**
 - strategic-pulse-app (puerto 3005) - Dashboard ⚠️ CAMBIADO de 3000
