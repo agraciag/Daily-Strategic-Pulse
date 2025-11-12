@@ -25,6 +25,9 @@ COPY app/ ./
 ENV NEXT_TELEMETRY_DISABLED 1
 ENV NODE_ENV production
 
+# Generate Prisma Client
+RUN npx prisma generate
+
 # Build application
 RUN \
   if [ -f yarn.lock ]; then yarn build; \
